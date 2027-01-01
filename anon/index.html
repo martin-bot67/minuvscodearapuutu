@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>anon</title>
-<meta name="claude:search" content="A personal website with an e-portfolio of animated ASCII art and a CV, signed only as anon. A hooded, faceless figure drawn in typed characters turns to follow the pointer on a vermilion poster background. Visitors browse the pieces, read the CV and print it.">
+<meta name="claude:search" content="A personal website with an e-portfolio and a CV, signed only as anon. A hooded, faceless figure drawn in typed characters turns to follow the pointer on a vermilion poster background. Visitors browse the projects, read the CV and print it.">
 <meta name="description" content="Portfolio and CV of anon.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ff4a1c'/%3E%3Cpath d='M2 16V9a6 6 0 0 1 12 0v7z' fill='%23140705'/%3E%3C/svg%3E">
@@ -34,13 +34,17 @@ h1{font-size:clamp(84px,13.2vw,230px);margin-left:-.05em;line-height:.8}
 
 .work{background:var(--ink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 24px;margin-top:clamp(32px,5vw,64px)}
-.grid li{grid-column:span 2}.grid li:nth-child(1){grid-column:span 4}
+.grid li{grid-column:span 2}.grid li:nth-child(4n+1),.grid li:nth-child(4n){grid-column:span 4}
 .grid a{display:block;text-decoration:none}
-.shot{display:block;height:clamp(240px,27vw,350px);background:#000;overflow:hidden;outline:1px solid #ffffff2e}
-.grid li:nth-child(-n+2) .shot{height:clamp(260px,38vw,490px)}
+.shot{display:block;height:clamp(240px,30vw,390px);background:var(--red);color:var(--ink);overflow:hidden}
+.grid li:nth-child(4n+2) .shot{background:#fff}.grid li:nth-child(4n+3) .shot{background:#7a200e;color:#fff}
+.grid .plain{display:flex;align-items:flex-end;padding:clamp(18px,2vw,28px)}
+.grid .plain h3{margin:0;font-size:clamp(32px,3.6vw,52px);font-weight:850;font-stretch:125%;letter-spacing:-.045em;line-height:1;overflow-wrap:break-word}
+.grid a:hover .plain h3{text-decoration:underline}
+.grid .plain+p{margin-top:16px}
 .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .grid a:hover img{transform:scale(1.05)}
-.grid a:hover h3{color:var(--red)}
+.grid a:hover>h3{color:var(--red)}
 .grid h3{margin-top:18px}
 .grid p{margin-top:6px;color:#e9dcd8;max-width:36em}
 .grid small{display:block;margin-top:6px;font-size:15px;color:#b9a49e}
@@ -67,8 +71,8 @@ footer .end{margin-top:clamp(48px,8vw,110px);font-size:17px;display:flex;justify
  .say{width:auto;right:var(--side);top:76px;bottom:auto}
  h1{font-size:clamp(84px,28vw,190px)}
  .say p{margin-top:22px}
- .grid{gap:40px 16px}.grid li,.grid li:nth-child(1){grid-column:1/-1}
- .shot,.grid li:nth-child(-n+2) .shot{height:62vw}
+ .grid{gap:40px 16px}.grid li:nth-child(n){grid-column:1/-1}
+ .shot{height:48vw}
  .part,.job{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
@@ -86,7 +90,7 @@ footer .end{margin-top:clamp(48px,8vw,110px);font-size:17px;display:flex;justify
  <div class="say"><h1 id="name">anon</h1><p id="intro"></p></div>
 </header>
 <main>
- <section class="work" id="work"><div class="in"><h2>Work</h2><ul class="grid" id="grid"></ul></div></section>
+ <section class="work" id="work"><div class="in"><h2>Work</h2><p class="note" id="worknote" hidden>Sample projects for now. The real ones are on their way.</p><ul class="grid" id="grid"></ul></div></section>
  <section class="cv" id="cv"><div class="in">
   <div class="top"><h2>CV</h2><button id="print" type="button">Print or save as PDF</button></div>
   <p class="note" id="note" hidden>Sample entries for now. The real ones are on their way.</p>
@@ -102,12 +106,15 @@ const C=CONTENT,$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 $('name').textContent=C.name;$('intro').textContent=C.intro;
 $('work').hidden=!C.work.length;
-$('grid').innerHTML=C.work.map(w=>`<li><a href="${esc(w.link)}"><span class="shot"><img src="${esc(w.image)}" alt="" loading="lazy"></span><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p><small>${esc(w.made)}</small></a></li>`).join('');
+// A project without a picture shows its title large on a block of colour.
+$('grid').innerHTML=C.work.map(w=>{
+ const t=w.link?'a':'div',h=`<h3>${esc(w.title)}</h3>`;
+ return `<li><${t}${w.link?` href="${esc(w.link)}"`:''}>${w.image?`<div class="shot"><img src="${esc(w.image)}" alt="" loading="lazy"></div>${h}`:`<div class="shot plain">${h}</div>`}<p>${esc(w.text)}</p><small>${esc(w.made)}</small></${t}></li>`}).join('');
 const jobs=l=>l.map(j=>`<div class="job"><i>${esc(j.when)}</i><div><h3>${esc(j.title)}</h3>${esc(j.place)}<p>${esc(j.text)}</p></div></div>`).join('');
 const tags=l=>`<ul class="tags">${l.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
 $('parts').innerHTML=[['Experience',C.experience,jobs],['Education',C.education,jobs],['Skills',C.skills,tags],['Languages',C.languages,tags]]
  .filter(p=>p[1].length).map(([t,l,f])=>`<div class="part"><h3>${t}</h3><div>${f(l)}</div></div>`).join('');
-$('note').hidden=!C.draft;
+$('note').hidden=$('worknote').hidden=!C.draft;
 if(C.email){const a=document.createElement('a');a.href='mailto:'+C.email;a.textContent=C.email;$('reach').append('Write to ',a)}
 else $('reach').textContent='A contact address is coming soon.';
 if(self!==top)$('print').hidden=true;else $('print').onclick=()=>print();
