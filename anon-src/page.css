@@ -134,6 +134,8 @@ dialog .astryx-drawer-header { padding: var(--space-md) var(--space-lg); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  /* The name is measured right after each change, so nothing in it may transition, however briefly. */
+  .name, .name * { transition: none !important; }
 }
 @media print {
   .nav, .hero, .work, .ask, .contact, .foot, .figure, .cv-head button, .cv-note { display: none !important; }

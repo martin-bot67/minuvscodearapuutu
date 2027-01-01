@@ -76,11 +76,12 @@ function Name({text}) {
     want().forEach((v, i) => (now[i] = v));
     fit();
     document.fonts.ready.then(fit);
+    document.fonts.addEventListener('loadingdone', fit);
     const ro = new ResizeObserver(() => { if (el.clientWidth !== room) fit(); });
     ro.observe(el);
     el.addEventListener('pointermove', move);
     if (!calm.matches) wake();
-    return () => { ro.disconnect(); cancelAnimationFrame(raf); el.removeEventListener('pointermove', move); };
+    return () => { ro.disconnect(); document.fonts.removeEventListener('loadingdone', fit); cancelAnimationFrame(raf); el.removeEventListener('pointermove', move); };
   }, [text]);
   return (
     <div className="name" ref={box}>
