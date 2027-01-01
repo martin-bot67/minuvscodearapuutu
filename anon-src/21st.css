@@ -1,0 +1,6 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./21st/agent-ui.css";
+@source "./21st/components";
+@theme inline { --color-border: var(--color-rule); --color-foreground: var(--color-ink); --color-muted: var(--color-paper-2); }
