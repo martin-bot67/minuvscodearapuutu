@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>anon</title>
-<meta name="claude:search" content="A personal website with an e-portfolio and a CV, signed only as anon. A hooded, faceless figure drawn in typed characters turns to follow the pointer on a vermilion poster background. Visitors browse the projects, read the CV and print it.">
+<meta name="claude:search" content="A personal website with an e-portfolio and a CV, signed only as anon. The word anon fills the top of a vermilion poster page, and its letters widen and narrow as the pointer passes. Visitors browse the projects, read the CV and print it.">
 <meta name="description" content="Portfolio and CV of anon.">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ff4a1c'/%3E%3Cpath d='M2 16V9a6 6 0 0 1 12 0v7z' fill='%23140705'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ff4a1c'/%3E%3Ccircle cx='8' cy='8' r='4' fill='none' stroke='%23140705' stroke-width='3'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{color-scheme:light;--red:#ff4a1c;--ink:#140705;--paper:#fff;--side:max(5vw,18px,calc((100vw - 1240px)/2))}
@@ -23,14 +23,13 @@ a{color:inherit;text-underline-offset:.2em}
 section,footer{padding:clamp(56px,8vw,120px) var(--side)}
 .in{max-width:1240px;margin:auto}
 
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1000px;padding:0;overflow:hidden}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero nav{position:absolute;z-index:2;top:12px;left:var(--side);display:flex;gap:28px;font-weight:650}
+.hero{padding:12px var(--side) clamp(36px,5vw,72px);overflow:hidden}
+.hero nav{display:flex;gap:28px;font-weight:650}
 .hero nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
 .hero nav a:hover{text-decoration:underline}
-.say{position:absolute;z-index:2;left:var(--side);bottom:clamp(28px,6vh,64px);width:min(34vw,520px)}
-h1{font-size:clamp(84px,13.2vw,230px);margin-left:-.05em;line-height:.8}
-.say p{font-size:clamp(17px,1.5vw,21px);line-height:1.4;max-width:30em;margin-top:clamp(24px,4vh,44px);font-weight:500}
+h1{display:flex;width:max-content;transform-origin:0 50%;margin:clamp(28px,5vw,72px) 0 clamp(28px,4.5vw,64px);font-size:44vw;font-weight:900;letter-spacing:-.02em;line-height:.56;cursor:default;user-select:none}
+h1 span{display:block;height:.56em;line-height:.44em;font-variation-settings:"wdth" 78}
+.hero p{font-size:clamp(20px,2.3vw,32px);line-height:1.3;max-width:24em;font-weight:600;letter-spacing:-.01em}
 
 .work{background:var(--ink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 24px;margin-top:clamp(32px,5vw,64px)}
@@ -68,9 +67,6 @@ footer p{font-size:clamp(19px,2vw,24px);margin-top:24px;max-width:34em;line-heig
 footer .end{margin-top:clamp(48px,8vw,110px);font-size:17px;display:flex;justify-content:space-between;gap:24px}
 
 @media(max-width:760px){
- .say{width:auto;right:var(--side);top:76px;bottom:auto}
- h1{font-size:clamp(84px,28vw,190px)}
- .say p{margin-top:22px}
  .grid{gap:40px 16px}.grid li:nth-child(n){grid-column:1/-1}
  .shot{height:48vw}
  .part,.job{grid-template-columns:minmax(0,1fr)}
@@ -85,9 +81,9 @@ footer .end{margin-top:clamp(48px,8vw,110px);font-size:17px;display:flex;justify
 </head>
 <body>
 <header class="hero">
- <canvas id="fig" role="img" aria-label="A hooded figure with no face, drawn in typed characters, turning to follow the pointer"></canvas>
  <nav aria-label="Main"><a href="#work">Work</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
- <div class="say"><h1 id="name">anon</h1><p id="intro"></p></div>
+ <h1 id="name">anon</h1>
+ <p id="intro"></p>
 </header>
 <main>
  <section class="work" id="work"><div class="in"><h2>Work</h2><p class="note" id="worknote" hidden>Sample projects for now. The real ones are on their way.</p><ul class="grid" id="grid"></ul></div></section>
@@ -104,7 +100,7 @@ footer .end{margin-top:clamp(48px,8vw,110px);font-size:17px;display:flex;justify
 {
 const C=CONTENT,$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-$('name').textContent=C.name;$('intro').textContent=C.intro;
+$('intro').textContent=C.intro;
 $('work').hidden=!C.work.length;
 // A project without a picture shows its title large on a block of colour.
 $('grid').innerHTML=C.work.map(w=>{
@@ -120,6 +116,30 @@ else $('reach').textContent='A contact address is coming soon.';
 if(self!==top)$('print').hidden=true;else $('print').onclick=()=>print();
 }
 </script>
-<script src="figure.js"></script>
+<script>
+// The name fills the width of the page. The letter nearest the pointer grows wide and the others give way.
+{
+const box=document.getElementById('name'),hero=box.parentElement,still=matchMedia('(prefers-reduced-motion: reduce)');
+box.setAttribute('aria-label',CONTENT.name);
+box.innerHTML='';
+const letters=[...CONTENT.name].map(c=>{const s=document.createElement('span');s.textContent=c;s.ariaHidden='true';box.append(s);return s});
+const n=letters.length,now=letters.map(()=>78);let at=0,lastMove=-1e9,seen=true,raf=0,room=1;
+const set=()=>{letters.forEach((s,i)=>s.style.fontVariationSettings=`"wdth" ${now[i].toFixed(1)}`);
+ box.style.transform=`scaleX(${room/box.offsetWidth})`};
+const aim=()=>letters.map((_,i)=>62+63*Math.exp(-((i-at)**2)*1.3));
+function fit(){const c=getComputedStyle(hero);room=hero.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
+ box.style.fontSize='100px';letters.forEach(s=>s.style.fontVariationSettings='"wdth" 80');
+ box.style.fontSize=100*room/box.offsetWidth+'px';set()}
+function loop(t){raf=0;if(t-lastMove>2500)at=(n-1)/2*(1-Math.cos(t/2600));
+ aim().forEach((w,i)=>now[i]+=(w-now[i])*.1);set();if(seen&&!still.matches)raf=requestAnimationFrame(loop)}
+const go=()=>{if(seen&&!still.matches&&!raf)raf=requestAnimationFrame(loop)};
+hero.addEventListener('pointermove',e=>{lastMove=performance.now();at=(e.clientX-box.getBoundingClientRect().left)/room*n-.5});
+aim().forEach((w,i)=>now[i]=w);fit();
+document.fonts.ready.then(fit);
+const ro=new ResizeObserver(fit);ro.observe(hero);
+const io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;go()});io.observe(hero);
+still.addEventListener('change',go);
+}
+</script>
 </body>
 </html>
